@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    ports:
+      # Port hôte configurable via BACKEND_PORT (8000 par défaut).
+      - "${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/healthcheck')",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
