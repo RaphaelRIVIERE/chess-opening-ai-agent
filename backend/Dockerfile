@@ -10,6 +10,7 @@ WORKDIR /app
 # Installer les dépendances d'abord pour profiter du cache de build.
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+RUN apt-get update && apt-get install -y stockfish
 
 # Copier le code de l'application.
 COPY . .
