@@ -15,4 +15,4 @@ def evaluate(fen: str) -> EvaluationResponse:
     try:
         return evaluate_position(fen)
     except InvalidFenError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
