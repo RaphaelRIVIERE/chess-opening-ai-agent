@@ -2,6 +2,9 @@ services:
   backend:
     build: ./backend
     env_file: .env
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     ports:
       # Port hôte configurable via BACKEND_PORT (8000 par défaut).
       - "${BACKEND_PORT:-8000}:8000"

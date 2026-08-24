@@ -1,0 +1,17 @@
+"""Router d'évaluation : évalue la position d'échecs."""
+
+from fastapi import APIRouter, HTTPException
+
+from app.models.evaluation import EvaluationResponse
+from app.services.evaluation_service import InvalidFenError, evaluate_position
+
+router = APIRouter()
+
+
+@router.get("/evaluate")
+def evaluate(fen: str) -> EvaluationResponse:
+    """Renvoie l'évaluation Stockfish de la position FEN donnée."""
+    try:
+        return evaluate_position(fen)
+    except InvalidFenError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

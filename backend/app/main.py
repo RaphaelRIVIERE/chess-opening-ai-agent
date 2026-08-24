@@ -1,6 +1,6 @@
 from fastapi import APIRouter, FastAPI
 
-from app.api import health, moves
+from app.api import health, moves, evaluate
 
 from app.core.config import settings
 
@@ -10,6 +10,7 @@ app = FastAPI(title=settings.app_name)
 api_v1 = APIRouter(prefix="/api/v1")
 api_v1.include_router(health.router, tags=["health"])
 api_v1.include_router(moves.router, tags=["moves"])
+api_v1.include_router(evaluate.router, tags=["evaluate"])
 
 
 app.include_router(api_v1)
