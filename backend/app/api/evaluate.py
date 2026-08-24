@@ -2,8 +2,9 @@
 
 from fastapi import APIRouter, HTTPException
 
+from app.core.fen import InvalidFenError
 from app.models.evaluation import EvaluationResponse
-from app.services.evaluation_service import InvalidFenError, evaluate_position
+from app.services.evaluation_service import evaluate_position
 
 router = APIRouter()
 
