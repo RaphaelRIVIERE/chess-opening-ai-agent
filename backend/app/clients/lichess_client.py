@@ -10,7 +10,7 @@ EXPLORER_MASTER_URL = settings.lichess_base_url + "/masters"
 def _lichess_headers() -> dict[str, str]:
     """Construit les headers HTTP, avec le token Lichess s'il est défini."""
     if settings.lichess_token:
-        return {"Authorization": f"Bearer {settings.lichess_token}"}
+        return {"Authorization": f"Bearer {settings.lichess_token.get_secret_value()}"}
     return {}
 
 

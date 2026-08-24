@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Le .env est à la racine du dépôt, pas dans backend/.
@@ -13,10 +14,13 @@ class Settings(BaseSettings):
     environment: str = "development"
 
     lichess_base_url: str = "https://explorer.lichess.org"
-    lichess_token: str | None = None
+    lichess_token: SecretStr | None = None
     lichess_timeout: float = 5.0
     stockfish_path: str = "/usr/games/stockfish"
     stockfish_depth: int = 15
+
+    milvus_host: str = "milvus"
+    milvus_port: int = 19530
 
     model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
 
