@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     stockfish_path: str = "/usr/games/stockfish"
     stockfish_depth: int = 15
 
+    youtube_base_url: str = "https://www.googleapis.com/youtube/v3"
     youtube_api_key: SecretStr | None = None
     youtube_timeout: float = 5.0
 

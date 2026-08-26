@@ -1,6 +1,6 @@
 from fastapi import APIRouter, FastAPI
 
-from app.api import evaluate, health, moves, vector_search
+from app.api import evaluate, health, moves, vector_search, videos
 from app.core.config import settings
 
 app = FastAPI(title=settings.app_name)
@@ -11,6 +11,7 @@ api_v1.include_router(health.router, tags=["health"])
 api_v1.include_router(moves.router, tags=["moves"])
 api_v1.include_router(evaluate.router, tags=["evaluate"])
 api_v1.include_router(vector_search.router, tags=["vector-search"])
+api_v1.include_router(videos.router, tags=["videos"])
 
 
 app.include_router(api_v1)
