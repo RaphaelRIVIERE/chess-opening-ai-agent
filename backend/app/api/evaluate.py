@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, HTTPException
 
+from app.core.errors import UpstreamError
 from app.core.fen import InvalidFenError
 from app.models.evaluation import EvaluationResponse
 from app.services.evaluation_service import evaluate_position
@@ -16,3 +17,5 @@ def evaluate(fen: str) -> EvaluationResponse:
         return evaluate_position(fen)
     except InvalidFenError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except UpstreamError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
