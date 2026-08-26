@@ -12,11 +12,9 @@ from pymilvus import DataType, MilvusClient
 from sentence_transformers import SentenceTransformer
 
 from app.core.config import settings
+from app.core.rag_constants import COLLECTION_NAME, EMBEDDING_DIM, EMBEDDING_MODEL
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "wikichess"
-COLLECTION_NAME = "wikichess_openings"
-EMBEDDING_MODEL = "all-MiniLM-L6-v2"
-EMBEDDING_DIM = 384
 
 
 def _parse_article(path: Path) -> tuple[str, list[str]]:
