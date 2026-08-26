@@ -21,6 +21,16 @@ docker compose logs -f backend
 docker compose down
 ```
 
+## RAG (Wikichess dans Milvus)
+
+Après le démarrage des services, peupler Milvus avec les articles Wikichess :
+
+```bash
+docker compose exec backend python scripts/ingest_wikichess.py
+```
+
+À relancer à la main si les fichiers dans data/wikichess changent.
+
 ## Développement local (sans Docker)
 
 ```bash
