@@ -10,16 +10,27 @@ Prérequis : Docker et Docker Compose.
 # 1. Créer le fichier de config à partir de l'exemple
 cp .env.example .env
 
-# 2. Lancer le backend
+# 2. Lancer tous les services (backend, Milvus, frontend)
 docker compose up -d --build
 
 # 3. Vérifier que l'API répond
 curl -s http://localhost:8000/api/v1/healthcheck # -> {"status":"ok"}
 
+# 4. Ouvrir l'interface
+# http://localhost:4200
+
 # Logs et arrêt
 docker compose logs -f backend
 docker compose down
 ```
+
+## Positions de démo
+
+Quelques FEN à tester dans l'échiquier pour montrer les différents cas de figure :
+
+- Position de départ (coups théoriques Lichess) : `rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1`
+- Défense sicilienne (toujours en théorie, contexte Wikichess riche) : `rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2`
+- Position hors théorie (bascule sur l'évaluation Stockfish) : jouer sur l'échiquier quelques coups rares à la suite (par exemple des coups de pions sur les bords), Lichess ne les répertorie pas et l'agent bascule sur Stockfish
 
 ## RAG (Wikichess dans Milvus)
 
