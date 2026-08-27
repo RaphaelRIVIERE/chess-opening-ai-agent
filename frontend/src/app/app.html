@@ -10,4 +10,6 @@
   @if (error()) {
     <p class="error">{{ error() }}</p>
   }
+
+  <app-recommendations [analysis]="analysis()" [loading]="loading()"></app-recommendations>
 </main>

@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Chessboard } from './chessboard/chessboard';
+import { Recommendations } from './recommendations/recommendations';
 import { Agent, AnalyzeResponse } from './agent';
 
 @Component({
-  imports: [RouterOutlet, Chessboard],
+  imports: [RouterOutlet, Chessboard, Recommendations],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
