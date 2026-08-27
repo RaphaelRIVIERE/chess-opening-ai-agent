@@ -1,9 +1,17 @@
 from fastapi import APIRouter, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import analyze, evaluate, health, moves, vector_search, videos
 from app.core.config import settings
 
 app = FastAPI(title=settings.app_name)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[origin.strip() for origin in settings.cors_allowed_origins.split(",")],
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
 
 # Tous les endpoints sont regroupés sous le préfixe /api/v1.
 api_v1 = APIRouter(prefix="/api/v1")

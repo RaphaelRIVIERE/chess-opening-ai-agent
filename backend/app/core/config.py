@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     milvus_host: str = "milvus"
     milvus_port: int = 19530
 
+    # Origines autorisées pour les appels depuis le frontend, séparées par des virgules.
+    cors_allowed_origins: str = "http://localhost:4200"
+
     model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
 
 
