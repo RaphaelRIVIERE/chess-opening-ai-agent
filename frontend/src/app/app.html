@@ -1,5 +1,13 @@
 <main>
   <h1>Agent IA ouvertures d'échecs</h1>
-  <app-chessboard (fenChange)="fen.set($event)"></app-chessboard>
+  <app-chessboard (fenChange)="onFenChange($event)"></app-chessboard>
   <p>FEN actuelle : {{ fen() || 'position de départ' }}</p>
+
+  @if (loading()) {
+    <p>Analyse en cours...</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
 </main>
