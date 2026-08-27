@@ -23,10 +23,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/cm-chessboard/assets",
+                "output": "assets/cm-chessboard"
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "node_modules/cm-chessboard/assets/chessboard.css"
             ]
           },
           "configurations": {
