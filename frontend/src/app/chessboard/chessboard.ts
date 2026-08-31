@@ -11,6 +11,15 @@ import {
 import { Chessboard as CmChessboard, INPUT_EVENT_TYPE } from 'cm-chessboard';
 import { Chess } from 'chess.js';
 
+export type BoardChangeReason = 'move' | 'reset' | 'undo' | 'load';
+
+export interface BoardChange {
+  fen: string;
+  // Coup joué (SAN), renseigné uniquement quand reason vaut 'move'.
+  san: string | null;
+  reason: BoardChangeReason;
+}
+
 @Component({
   imports: [],
   selector: 'app-chessboard',
@@ -19,7 +28,7 @@ import { Chess } from 'chess.js';
 })
 export class Chessboard implements AfterViewInit, OnDestroy {
   @Input() fen = '';
-  @Output() fenChange = new EventEmitter<string>();
+  @Output() fenChange = new EventEmitter<BoardChange>();
 
   @ViewChild('boardContainer', { static: true })
   private boardContainer!: ElementRef<HTMLElement>;
@@ -49,21 +58,22 @@ export class Chessboard implements AfterViewInit, OnDestroy {
       return true;
     }
 
+    let move;
     try {
       // Promotion toujours en dame : pas de dialogue de choix pour ce POC.
-      this.game.move({ from: event.squareFrom, to: event.squareTo, promotion: 'q' });
+      move = this.game.move({ from: event.squareFrom, to: event.squareTo, promotion: 'q' });
     } catch {
       return false;
     }
 
-    this.fenChange.emit(this.game.fen());
+    this.fenChange.emit({ fen: this.game.fen(), san: move.san, reason: 'move' });
     return true;
   }
 
   resetBoard(): void {
     this.game.reset();
     this.board.setPosition(this.game.fen());
-    this.fenChange.emit(this.game.fen());
+    this.fenChange.emit({ fen: this.game.fen(), san: null, reason: 'reset' });
   }
 
   undoMove(): void {
@@ -72,6 +82,12 @@ export class Chessboard implements AfterViewInit, OnDestroy {
     }
 
     this.board.setPosition(this.game.fen());
-    this.fenChange.emit(this.game.fen());
+    this.fenChange.emit({ fen: this.game.fen(), san: null, reason: 'undo' });
+  }
+
+  loadFen(fen: string): void {
+    this.game.load(fen);
+    this.board.setPosition(this.game.fen());
+    this.fenChange.emit({ fen: this.game.fen(), san: null, reason: 'load' });
   }
 }

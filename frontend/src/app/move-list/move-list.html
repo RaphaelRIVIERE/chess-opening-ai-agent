@@ -1,0 +1,9 @@
+@if (items.length) {
+  <div class="move-list">
+    @for (item of items; track $index) {
+      <button type="button" class="move-chip" (click)="loadFen.emit(item.fen)">
+        {{ $index + 1 }}. {{ item.san || 'Départ' }}
+      </button>
+    }
+  </div>
+}

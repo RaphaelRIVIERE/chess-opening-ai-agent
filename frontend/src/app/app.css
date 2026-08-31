@@ -14,12 +14,18 @@
 }
 
 .layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+}
+
+.board-row {
   display: grid;
   grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
   gap: 2rem;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 2rem 3rem;
   align-items: start;
 }
 
@@ -49,15 +55,16 @@
   color: #b3261e;
 }
 
-.recommendations-panel {
+.recommendations-panel,
+.history-panel-wrapper {
   background: #ffffff;
   border: 1px solid #e2e2df;
   border-radius: 8px;
   padding: 1.25rem 1.5rem;
 }
 
-@media (max-width: 720px) {
-  .layout {
+@media (max-width: 960px) {
+  .board-row {
     grid-template-columns: 1fr;
   }
 }

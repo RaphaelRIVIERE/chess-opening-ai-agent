@@ -1,0 +1,38 @@
+<div class="history-panel">
+  <div class="history-panel-header">
+    <h3>Ouvertures suivies</h3>
+    <button type="button" class="refresh-btn" (click)="refresh()">Rafraîchir</button>
+  </div>
+
+  @if (loading()) {
+    <p class="status status-loading">Chargement...</p>
+  }
+
+  @if (error()) {
+    <p class="status status-error">{{ error() }}</p>
+  }
+
+  @if (!loading() && !openings().length) {
+    <p class="empty">Aucune ouverture suivie pour le moment.</p>
+  }
+
+  <ul class="opening-list">
+    @for (opening of openings(); track opening.id) {
+      <li>
+        <button
+          type="button"
+          class="opening-item"
+          [class.active]="opening.id === selectedId()"
+          (click)="selectOpening(opening.id)"
+        >
+          <span class="opening-name">{{ opening.name }}</span>
+          <span class="opening-fen">{{ opening.starting_fen }}</span>
+          <span class="opening-meta">
+            {{ opening.steps_count }} étape{{ opening.steps_count > 1 ? 's' : '' }} · mis à jour le
+            {{ opening.updated_at | date: 'short' }}
+          </span>
+        </button>
+      </li>
+    }
+  </ul>
+</div>

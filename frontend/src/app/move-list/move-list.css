@@ -1,0 +1,20 @@
+.move-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.move-chip {
+  font: inherit;
+  font-size: 0.8rem;
+  background: #f2f8f5;
+  border: 1px solid #d8e8df;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  color: #2f2f2c;
+}
+
+.move-chip:hover {
+  border-color: #2f6f4f;
+}

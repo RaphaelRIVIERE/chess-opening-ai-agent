@@ -3,20 +3,39 @@
 </header>
 
 <main class="layout">
-  <section class="board-panel">
-    <app-chessboard (fenChange)="onFenChange($event)"></app-chessboard>
-    <p class="fen">FEN actuelle : {{ fen() || 'position de départ' }}</p>
-
-    @if (loading()) {
-      <p class="status status-loading">Analyse en cours...</p>
-    }
-
-    @if (error()) {
-      <p class="status status-error">{{ error() }}</p>
-    }
+  <section class="history-panel-wrapper">
+    <app-history-panel
+      (loadFen)="onLoadFen($event)"
+      (openingSelected)="onOpeningSelected($event)"
+    ></app-history-panel>
   </section>
 
-  <aside class="recommendations-panel">
-    <app-recommendations [analysis]="analysis()" [loading]="loading()"></app-recommendations>
-  </aside>
+  <div class="board-row">
+    <section class="board-panel">
+      <app-chessboard (fenChange)="onFenChange($event)"></app-chessboard>
+      <p class="fen">FEN actuelle : {{ fen() || 'position de départ' }}</p>
+
+      @if (loading()) {
+        <p class="status status-loading">Analyse en cours...</p>
+      }
+
+      @if (error()) {
+        <p class="status status-error">{{ error() }}</p>
+      }
+
+      <button type="button" (click)="startTracking()" [disabled]="!!trackedOpeningId()">
+        {{ trackedOpeningId() ? 'Ouverture suivie' : 'Suivre cette ouverture' }}
+      </button>
+
+      @if (historyError()) {
+        <p class="status status-error">{{ historyError() }}</p>
+      }
+
+      <app-move-list [items]="moveList()" (loadFen)="onLoadFen($event)"></app-move-list>
+    </section>
+
+    <aside class="recommendations-panel">
+      <app-recommendations [analysis]="analysis()" [loading]="loading()"></app-recommendations>
+    </aside>
+  </div>
 </main>
