@@ -1,5 +1,6 @@
 import { Component, ViewChild, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { concatMap, of } from 'rxjs';
 import { BoardChange, Chessboard } from './chessboard/chessboard';
 import { HistoryPanel } from './history-panel/history-panel';
 import { MoveList, MoveListItem } from './move-list/move-list';
@@ -36,10 +37,26 @@ export class App {
     this.loading.set(true);
     this.error.set(null);
 
+    // Index du coup ajouté ci dessous, pour lui rattacher son analyse une fois
+    // la réponse arrivée (voir startTracking, qui rejoue ces coups avec leur analyse).
+    const moveIndex = change.reason === 'move' ? this.moveList().length : -1;
+    if (change.reason === 'move') {
+      this.moveList.update((items) => [
+        ...items,
+        { fen: change.fen, san: change.san!, analysis: null },
+      ]);
+    }
+
     this.agent.analyze(change.fen).subscribe({
       next: (response) => {
         this.analysis.set(response);
         this.loading.set(false);
+
+        if (moveIndex >= 0) {
+          this.moveList.update((items) =>
+            items.map((item, index) => (index === moveIndex ? { ...item, analysis: response } : item)),
+          );
+        }
 
         const openingId = this.trackedOpeningId();
         if (openingId && change.reason === 'move' && change.san) {
@@ -57,9 +74,6 @@ export class App {
     });
 
     switch (change.reason) {
-      case 'move':
-        this.moveList.update((items) => [...items, { fen: change.fen, san: change.san! }]);
-        break;
       case 'reset':
         // Réinitialiser l'échiquier et arrête le suivi en cours
         this.moveList.set([]);
@@ -80,20 +94,46 @@ export class App {
   }
 
   onOpeningSelected(tracked: TrackedOpening): void {
-    this.moveList.set(tracked.steps.map((step) => ({ fen: step.fen, san: step.move_san })));
+    this.moveList.set(
+      tracked.steps.map((step) => ({ fen: step.fen, san: step.move_san, analysis: null })),
+    );
     // Reprendre une ouverture déjà suivie met à jour ce même suivi
     this.trackedOpeningId.set(tracked.id);
   }
 
   startTracking(): void {
     this.historyError.set(null);
-    this.history.createTrackedOpening(this.fen() || STARTING_FEN).subscribe({
-      next: (tracked) => {
-        this.trackedOpeningId.set(tracked.id);
-      },
-      error: () => {
-        this.historyError.set('Impossible de démarrer le suivi de cette ouverture.');
-      },
-    });
+
+    const steps = this.moveList();
+    if (steps.some((step) => step.analysis === null)) {
+      this.historyError.set("Certains coups n'ont pas encore été analysés, réessaie dans un instant.");
+      return;
+    }
+
+    // On repart toujours de la vraie position de départ, puis on rejoue tous
+    // les coups déjà joués pour que l'historique contienne la partie complète.
+    this.history
+      .createTrackedOpening(STARTING_FEN)
+      .pipe(
+        concatMap((tracked) =>
+          steps.reduce(
+            (obs, step) =>
+              obs.pipe(
+                concatMap(() =>
+                  this.history.recordStep(tracked.id, step.fen, step.san, step.analysis!),
+                ),
+              ),
+            of(tracked),
+          ),
+        ),
+      )
+      .subscribe({
+        next: (tracked) => {
+          this.trackedOpeningId.set(tracked.id);
+        },
+        error: () => {
+          this.historyError.set('Impossible de démarrer le suivi de cette ouverture.');
+        },
+      });
   }
 }

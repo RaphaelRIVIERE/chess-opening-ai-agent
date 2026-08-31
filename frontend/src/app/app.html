@@ -23,7 +23,7 @@
         <p class="status status-error">{{ error() }}</p>
       }
 
-      <button type="button" (click)="startTracking()" [disabled]="!!trackedOpeningId()">
+      <button type="button" (click)="startTracking()" [disabled]="!!trackedOpeningId() || loading()">
         {{ trackedOpeningId() ? 'Ouverture suivie' : 'Suivre cette ouverture' }}
       </button>
 
