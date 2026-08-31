@@ -4,10 +4,7 @@
 
 <main class="layout">
   <section class="history-panel-wrapper">
-    <app-history-panel
-      (loadFen)="onLoadFen($event)"
-      (openingSelected)="onOpeningSelected($event)"
-    ></app-history-panel>
+    <app-history-panel (openingSelected)="onOpeningSelected($event)"></app-history-panel>
   </section>
 
   <div class="board-row">

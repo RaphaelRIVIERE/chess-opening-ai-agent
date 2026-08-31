@@ -90,4 +90,16 @@ export class Chessboard implements AfterViewInit, OnDestroy {
     this.board.setPosition(this.game.fen());
     this.fenChange.emit({ fen: this.game.fen(), san: null, reason: 'load' });
   }
+
+  // Recharge une partie en rejouant chaque coup, pour que l'historique interne
+  // de chess.js existe vraiment (sinon "Coup précédent" n'a rien à annuler).
+  loadMoves(sanMoves: string[]): void {
+    this.game.reset();
+    for (const san of sanMoves) {
+      this.game.move(san);
+    }
+
+    this.board.setPosition(this.game.fen());
+    this.fenChange.emit({ fen: this.game.fen(), san: null, reason: 'load' });
+  }
 }

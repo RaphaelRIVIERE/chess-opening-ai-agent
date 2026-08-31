@@ -81,7 +81,11 @@ export class App {
         this.historyError.set(null);
         break;
       case 'undo':
-        this.moveList.update((items) => items.slice(0, -1));
+        // Une fois l'ouverture suivie, les coups sont déjà enregistrés en base :
+        // reculer sur l'échiquier ne doit pas faire disparaître l'historique affiché.
+        if (!this.trackedOpeningId()) {
+          this.moveList.update((items) => items.slice(0, -1));
+        }
         break;
       case 'load':
         // Navigation dans une séquence déjà affichée : la liste ne change pas.
@@ -99,6 +103,11 @@ export class App {
     );
     // Reprendre une ouverture déjà suivie met à jour ce même suivi
     this.trackedOpeningId.set(tracked.id);
+
+    // Rejoue les coups un par un pour que le chess.js interne du board ait un
+    // vrai historique, sinon "Coup précédent" n'a rien à annuler.
+    const sanMoves = tracked.steps.map((step) => step.move_san).filter((san) => san !== '');
+    this.chessboardRef?.loadMoves(sanMoves);
   }
 
   startTracking(): void {
