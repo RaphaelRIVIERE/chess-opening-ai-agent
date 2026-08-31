@@ -23,8 +23,13 @@ class Settings(BaseSettings):
     youtube_api_key: SecretStr | None = None
     youtube_timeout: float = 5.0
 
-    milvus_host: str = "milvus"
-    milvus_port: int = 19530
+    milvus_host: str
+    milvus_port: int
+
+    mongodb_uri: str
+    mongodb_db: str
+    mongodb_user: str
+    mongodb_password: SecretStr
 
     # Origines autorisées pour les appels depuis le frontend, séparées par des virgules.
     cors_allowed_origins: str = "http://localhost:4200"

@@ -9,6 +9,7 @@ langgraph==1.2.11
 python-chess==1.999
 stockfish==5.2.0
 pymilvus==2.5.18
+pymongo==4.17.0
 sentence-transformers==3.3.1
 # torch exige setuptools >= 77.0.3, absent par défaut de python:3.12-slim.
 setuptools==80.9.0
