@@ -1,0 +1,104 @@
+.empty {
+  color: #83897f;
+  font-style: italic;
+  margin: 0;
+}
+
+.opening-name {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  color: #2f6f4f;
+}
+
+h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #57605a;
+}
+
+section > h3:first-of-type {
+  margin-top: 0;
+}
+
+.moves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.moves li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #ececea;
+  font-size: 0.9rem;
+}
+
+.moves li:last-child {
+  border-bottom: none;
+}
+
+.move-san {
+  font-weight: 600;
+}
+
+.move-stats {
+  color: #83897f;
+  font-size: 0.85rem;
+}
+
+.evaluation {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.context-chunk {
+  margin: 0 0 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid #e2e2df;
+  color: #40453f;
+  font-size: 0.9rem;
+}
+
+.videos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.videos a {
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.videos a:hover {
+  text-decoration: underline;
+}
+
+.video-channel {
+  display: block;
+  color: #83897f;
+  font-size: 0.8rem;
+}
+
+.warnings {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0.75rem 1rem;
+  background: #fdf3e5;
+  border: 1px solid #f0dcb8;
+  border-radius: 6px;
+  color: #7a5a1f;
+  font-size: 0.85rem;
+}
+
+.warnings li + li {
+  margin-top: 0.25rem;
+}

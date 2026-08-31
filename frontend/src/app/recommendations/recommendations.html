@@ -1,35 +1,35 @@
 @if (!analysis && !loading) {
-  <p>Joue un coup pour voir les recommandations.</p>
+  <p class="empty">Joue un coup pour voir les recommandations.</p>
 }
 
 @if (analysis) {
   <section>
     @if (analysis.opening_name) {
-      <h2>{{ analysis.opening_name }}</h2>
+      <h2 class="opening-name">{{ analysis.opening_name }}</h2>
     }
 
     @if (analysis.moves; as moves) {
       <h3>Coups théoriques</h3>
-      <ul>
+      <ul class="moves">
         @for (move of moves.moves; track move.uci) {
           <li>
-            {{ move.san }}
-            (blancs {{ move.white }}, nulles {{ move.draws }}, noirs {{ move.black }})
+            <span class="move-san">{{ move.san }}</span>
+            <span class="move-stats">blancs {{ move.white }}, nulles {{ move.draws }}, noirs {{ move.black }}</span>
           </li>
         }
       </ul>
     }
 
-    @if (analysis.evaluation; as evaluation) {
+    @if (analysis.evaluation) {
       <h3>Évaluation Stockfish</h3>
-      <p>{{ evaluation.type }} : {{ evaluation.value }}</p>
+      <p class="evaluation">{{ evaluationLabel }}</p>
     }
 
     @if (analysis.context; as context) {
       @if (context.results.length) {
         <h3>Contexte</h3>
         @for (chunk of context.results; track chunk.text) {
-          <p>{{ chunk.text }}</p>
+          <p class="context-chunk">{{ chunk.text }}</p>
         }
       }
     }
@@ -37,11 +37,11 @@
     @if (analysis.videos; as videos) {
       @if (videos.videos.length) {
         <h3>Vidéos</h3>
-        <ul>
+        <ul class="videos">
           @for (video of videos.videos; track video.video_id) {
             <li>
               <a [href]="video.url" target="_blank" rel="noopener">{{ video.title }}</a>
-              ({{ video.channel }})
+              <span class="video-channel">{{ video.channel }}</span>
             </li>
           }
         </ul>

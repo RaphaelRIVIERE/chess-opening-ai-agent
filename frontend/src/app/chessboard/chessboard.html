@@ -1,1 +1,8 @@
-<div #boardContainer class="board"></div>
+<div class="board-card">
+  <div #boardContainer class="board"></div>
+
+  <div class="board-actions">
+    <button type="button" (click)="undoMove()">Coup précédent</button>
+    <button type="button" (click)="resetBoard()">Réinitialiser</button>
+  </div>
+</div>

@@ -59,4 +59,19 @@ export class Chessboard implements AfterViewInit, OnDestroy {
     this.fenChange.emit(this.game.fen());
     return true;
   }
+
+  resetBoard(): void {
+    this.game.reset();
+    this.board.setPosition(this.game.fen());
+    this.fenChange.emit(this.game.fen());
+  }
+
+  undoMove(): void {
+    if (!this.game.undo()) {
+      return;
+    }
+
+    this.board.setPosition(this.game.fen());
+    this.fenChange.emit(this.game.fen());
+  }
 }

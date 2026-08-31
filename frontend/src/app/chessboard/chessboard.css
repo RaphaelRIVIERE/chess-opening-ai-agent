@@ -1,4 +1,35 @@
+.board-card {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid #e2e2df;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
 .board {
   width: 400px;
   max-width: 100%;
+}
+
+.board-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.board-actions button {
+  flex: 1;
+  padding: 0.4rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: #1f2421;
+  background: #ffffff;
+  border: 1px solid #e2e2df;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.board-actions button:hover {
+  color: #2f6f4f;
+  border-color: #2f6f4f;
 }
