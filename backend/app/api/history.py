@@ -11,6 +11,7 @@ from app.models.history import (
     TrackedOpeningSummary,
 )
 from app.services.history_service import (
+    delete_tracked_opening,
     get_tracked_opening,
     list_tracked_openings,
     record_step,
@@ -51,5 +52,14 @@ def add_history_step(opening_id: str, request: AddOpeningStepRequest) -> Tracked
         return record_step(opening_id, request)
     except InvalidFenError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except TrackedOpeningNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="Ouverture suivie introuvable") from exc
+
+
+@router.delete("/history/{opening_id}", status_code=204)
+def delete_history_item(opening_id: str) -> None:
+    """Supprime une ouverture suivie."""
+    try:
+        delete_tracked_opening(opening_id)
     except TrackedOpeningNotFoundError as exc:
         raise HTTPException(status_code=404, detail="Ouverture suivie introuvable") from exc

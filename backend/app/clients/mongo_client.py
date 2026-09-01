@@ -50,3 +50,9 @@ def append_step(opening_id: str, step: dict, updated_at: datetime) -> dict | Non
         {"$push": {"steps": step}, "$set": {"updated_at": updated_at}},
         return_document=ReturnDocument.AFTER,
     )
+
+
+def delete_opening(opening_id: str) -> bool:
+    """Supprime une ouverture suivie. Renvoie True si un document a bien été supprimé."""
+    result = _get_collection().delete_one({"_id": ObjectId(opening_id)})
+    return result.deleted_count > 0

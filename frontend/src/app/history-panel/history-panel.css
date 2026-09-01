@@ -38,18 +38,39 @@
   gap: 0.5rem;
 }
 
+.opening-row {
+  position: relative;
+}
+
 .opening-item {
   width: 100%;
   text-align: left;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.6rem 0.75rem;
+  padding: 0.6rem 4.5rem 0.6rem 0.75rem;
   border: 1px solid #e2e2df;
   border-radius: 8px;
   background: #ffffff;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #e2b7b7;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #a13d3d;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #fbeded;
 }
 
 .opening-item:hover {

@@ -4,7 +4,13 @@ from datetime import UTC, datetime
 
 from bson.errors import InvalidId
 
-from app.clients.mongo_client import append_step, find_opening, insert_opening, list_openings
+from app.clients.mongo_client import (
+    append_step,
+    delete_opening,
+    find_opening,
+    insert_opening,
+    list_openings,
+)
 from app.core.errors import TrackedOpeningNotFoundError
 from app.core.fen import validate_fen
 from app.models.history import (
@@ -87,6 +93,16 @@ def list_tracked_openings() -> list[TrackedOpeningSummary]:
         )
         for document in list_openings()
     ]
+
+
+def delete_tracked_opening(opening_id: str) -> None:
+    """Supprime une ouverture suivie par son id."""
+    try:
+        deleted = delete_opening(opening_id)
+    except InvalidId as exc:
+        raise TrackedOpeningNotFoundError(opening_id) from exc
+    if not deleted:
+        raise TrackedOpeningNotFoundError(opening_id)
 
 
 def _to_tracked_opening(document: dict) -> TrackedOpening:

@@ -51,6 +51,10 @@ export class History {
     return this.http.get<TrackedOpening>(`${environment.apiBaseUrl}/history/${id}`);
   }
 
+  deleteTrackedOpening(id: string): Observable<void> {
+    return this.http.delete<void>(`${environment.apiBaseUrl}/history/${id}`);
+  }
+
   // Le coup joué (SAN) vient du composant échiquier ; le reste (source,
   // contexte, vidéos) vient de l'analyse déjà effectuée pour cette position,
   // réutilisée ici pour éviter un second appel à /analyze.

@@ -18,7 +18,7 @@
 
   <ul class="opening-list">
     @for (opening of openings(); track opening.id) {
-      <li>
+      <li class="opening-row">
         <button
           type="button"
           class="opening-item"
@@ -31,6 +31,14 @@
             {{ opening.steps_count }} étape{{ opening.steps_count > 1 ? 's' : '' }} · mis à jour le
             {{ opening.updated_at | date: 'short' }}
           </span>
+        </button>
+        <button
+          type="button"
+          class="delete-btn"
+          title="Supprimer cette ouverture"
+          (click)="deleteOpening(opening.id, opening.name, $event)"
+        >
+          Supprimer
         </button>
       </li>
     }

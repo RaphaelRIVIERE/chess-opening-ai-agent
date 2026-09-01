@@ -52,4 +52,25 @@ export class HistoryPanel implements OnInit {
       },
     });
   }
+
+  deleteOpening(id: string, name: string, event: Event): void {
+    event.stopPropagation();
+    if (!confirm(`Supprimer l'ouverture "${name}" de l'historique ?`)) {
+      return;
+    }
+
+    this.error.set(null);
+
+    this.history.deleteTrackedOpening(id).subscribe({
+      next: () => {
+        this.openings.update((openings) => openings.filter((opening) => opening.id !== id));
+        if (this.selectedId() === id) {
+          this.selectedId.set(null);
+        }
+      },
+      error: () => {
+        this.error.set('Impossible de supprimer cette ouverture.');
+      },
+    });
+  }
 }
