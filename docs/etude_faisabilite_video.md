@@ -2,14 +2,14 @@
 
 Plan envisagé pour cette étude :
 
-1. Contexte et objectif
-2. Fonctionnement du système envisagé (pipeline complet)
-3. Bénéfices attendus et chiffrés
-4. Limites techniques et limites business
-5. Architecture MCP (+ schéma)
-6. Coûts (développement, infra, opex)
-7. Alternatives
-8. Roadmap de développement
+1. [Contexte et objectif](#contexte-et-objectif)
+2. [Fonctionnement du système envisagé](#fonctionnement-du-système-envisagé)
+3. [Bénéfices attendus et chiffrés](#bénéfices-attendus-et-chiffrés)
+4. [Limites techniques et limites business](#limites-techniques-et-limites-business)
+5. [Architecture MCP](#architecture-mcp)
+6. [Coûts](#coûts-développement-infra-opex)
+7. [Alternatives](#alternatives)
+8. [Roadmap de développement](#roadmap-de-développement)
 
 ## Contexte et objectif
 
@@ -68,7 +68,7 @@ Bénéfice secondaire, moins mesurable pour l'instant : un accès plus précis e
 - Ajouter de nouvelles vidéos et vérifier leur qualité demande un travail humain régulier. Le système ne s'entretient pas tout seul.
 - Télécharger et traiter en masse des vidéos YouTube pour en extraire des images pose aussi une question concernant les conditions d'utilisation de la plateforme. Même si une vidéo est toujours en ligne, son téléchargement et son traitement automatisé peuvent être limités par certaines règles. Ce point devra être vérifié avant de mettre en place un véritable système de traitement.
 
-## Architecture MCP (+ schéma)
+## Architecture MCP
 
 La recherche par position est exposée comme un outil MCP, que l'agent LangGraph peut appeler au même titre que les autres outils (Lichess, Stockfish, YouTube).
 
