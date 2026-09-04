@@ -2,6 +2,18 @@
 
 Un agent qui aide les jeunes joueurs à travailler les ouvertures. À partir d'une position (FEN), il propose les coups théoriques, évalue les positions hors théorie, ajoute du contexte et des vidéos. Il garde aussi en mémoire, dans MongoDB, les ouvertures que l'utilisateur suit : position de départ, coups joués, contexte et vidéos trouvés à chaque étape.
 
+## Structure du dépôt
+
+```
+backend/app/
+  api/ : routers FastAPI, juste la validation et l'appel au service
+  services/ : logique métier (Lichess, Stockfish, RAG, YouTube, historique)
+  clients/ : un appel externe par client (Lichess, YouTube, Stockfish, Milvus, MongoDB)
+  agent/ : le graphe LangGraph (nœuds, routing, state)
+  core/ : config, logging, exceptions
+  models/ : schémas Pydantic
+```
+
 ## Démarrage rapide
 
 Prérequis : Docker et Docker Compose.
