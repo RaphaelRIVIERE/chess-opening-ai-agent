@@ -10,7 +10,7 @@ from app.services.evaluation_service import evaluate_position
 router = APIRouter()
 
 
-@router.get("/evaluate")
+@router.get("/evaluate", summary="Évaluer une position")
 def evaluate(fen: str) -> EvaluationResponse:
     """Renvoie l'évaluation Stockfish de la position FEN donnée."""
     try:

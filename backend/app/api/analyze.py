@@ -9,7 +9,7 @@ from app.services.agent_service import analyze_position
 router = APIRouter()
 
 
-@router.get("/analyze")
+@router.get("/analyze", summary="Analyser une position")
 async def analyze(fen: str) -> AnalyzeResponse:
     """Analyse une position : coups théoriques ou évaluation, contexte et vidéos."""
     try:

@@ -5,7 +5,7 @@ from fastapi import APIRouter
 router = APIRouter()
 
 
-@router.get("/healthcheck")
+@router.get("/healthcheck", summary="Vérifier l'état du service")
 def healthcheck() -> dict[str, str]:
     """Renvoie un statut simple pour confirmer que le service tourne."""
     return {"status": "ok"}

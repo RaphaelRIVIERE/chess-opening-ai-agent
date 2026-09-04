@@ -7,7 +7,7 @@ from app.services.videos_service import get_videos
 router = APIRouter()
 
 
-@router.get("/videos/{opening}")
+@router.get("/videos/{opening}", summary="Récupérer des vidéos")
 async def get_opening_videos(opening: str) -> VideosResponse:
     """Renvoie des vidéos YouTube pertinentes pour l'ouverture donnée."""
     try:

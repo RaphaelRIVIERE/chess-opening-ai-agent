@@ -9,7 +9,7 @@ from app.services.rag_service import search_opening_context
 router = APIRouter()
 
 
-@router.get("/vector-search")
+@router.get("/vector-search", summary="Rechercher dans Wikichess")
 def vector_search(query: str) -> VectorSearchResponse:
     """Renvoie les passages Wikichess les plus pertinents pour la requête donnée."""
     if not query.strip():
