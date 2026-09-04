@@ -1,6 +1,6 @@
 # Agent IA ouvertures d'échecs (POC FFE)
 
-Un agent qui aide les jeunes joueurs à travailler les ouvertures. À partir d'une position (FEN), il propose les coups théoriques, évalue les positions hors théorie, ajoute du contexte et des vidéos, puis synthétise le tout de façon pédagogique.
+Un agent qui aide les jeunes joueurs à travailler les ouvertures. À partir d'une position (FEN), il propose les coups théoriques, évalue les positions hors théorie, ajoute du contexte et des vidéos. Il garde aussi en mémoire, dans MongoDB, les ouvertures que l'utilisateur suit : position de départ, coups joués, contexte et vidéos trouvés à chaque étape.
 
 ## Démarrage rapide
 
@@ -10,7 +10,7 @@ Prérequis : Docker et Docker Compose.
 # 1. Créer le fichier de config à partir de l'exemple
 cp .env.example .env
 
-# 2. Lancer tous les services (backend, Milvus, frontend)
+# 2. Lancer tous les services (backend, Milvus, MongoDB, frontend)
 docker compose up -d --build
 
 # 3. Vérifier que l'API répond
@@ -41,6 +41,42 @@ docker compose exec backend python scripts/ingest_wikichess.py
 ```
 
 À relancer à la main si les fichiers dans data/wikichess changent.
+
+## Le graphe LangGraph
+
+Voici comment une position FEN est traitée par l'agent :
+
+```mermaid
+flowchart TD
+    start([FEN reçu]) --> fetch_moves[fetch_moves : coups théoriques Lichess]
+
+    fetch_moves -- coups théoriques trouvés --> fetch_context
+    fetch_moves -- coups théoriques trouvés --> fetch_videos
+    fetch_moves -- hors théorie ou Lichess indisponible --> evaluate[evaluate : évaluation Stockfish]
+
+    evaluate --> fetch_context[fetch_context : recherche Wikichess dans Milvus]
+    evaluate --> fetch_videos[fetch_videos : recherche vidéos YouTube]
+
+    fetch_context --> fin([Fin])
+    fetch_videos --> fin
+```
+
+- Le point d'entrée est toujours `fetch_moves`, qui interroge Lichess.
+- Si Lichess renvoie des coups théoriques, on part directement enrichir la réponse (pas besoin de Stockfish).
+- Sinon, que ce soit parce que la position est hors théorie ou parce que Lichess n'a pas répondu, on bascule vers `evaluate` (Stockfish).
+- Dans les deux cas, `fetch_context` (Milvus) et `fetch_videos` (YouTube) s'exécutent en parallèle avant de renvoyer le résultat final.
+- Chaque nœud qui appelle un service externe attrape ses propres erreurs (timeout, service indisponible) et les transforme en simple avertissement, plutôt que de faire planter le graphe entier.
+- Pas de nœud de synthèse LLM : le graphe renvoie directement une réponse structurée. Le retrieval Milvus et le routing déterministe font office de RAG.
+
+## Pourquoi pas ngx-chessboard
+
+Le sujet de la mission mentionne un échiquier « ngx-chessboard » et fournit un lien vers le paquet npm [`ngx-chess-board`](https://www.npmjs.com/package/ngx-chess-board). C'est bien ce paquet qui a été étudié, mais il n'a pas été retenu :
+
+- son propre dépôt GitHub affiche le badge « build failing » sur son README ;
+- il vise Angular 17 alors que le projet est en Angular 22, et n'est plus maintenu (aucun commit depuis février 2024, dernière publication npm en décembre 2023, 15 issues compris entre 2022 à 2025 et 20 pull requests ouvertes jamais traitées) : figer une dépendance abandonnée dans le projet, c'est prendre le risque qu'une faille de sécurité découverte plus tard ne soit jamais corrigée ;
+- même en forçant son installation, il ne fonctionne pas : le code n'a jamais été compilé avant d'être publié, l'application n'a donc rien à charger (vérifié avec `npm pack ngx-chess-board@3.0.0 --dry-run`).
+
+Le projet utilise donc [cm-chessboard](https://github.com/shaack/cm-chessboard) pour l'affichage de l'échiquier (léger, maintenu, indépendant de la version d'Angular) avec [chess.js](https://github.com/jhlywa/chess.js) pour gérer les règles et générer le FEN complet. Choix validé avec le mentor avant la mise en place.
 
 ## Développement local (sans Docker)
 
