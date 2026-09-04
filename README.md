@@ -5,13 +5,25 @@ Un agent qui aide les jeunes joueurs à travailler les ouvertures. À partir d'u
 ## Structure du dépôt
 
 ```
-backend/app/
-  api/ : routers FastAPI, juste la validation et l'appel au service
-  services/ : logique métier (Lichess, Stockfish, RAG, YouTube, historique)
-  clients/ : un appel externe par client (Lichess, YouTube, Stockfish, Milvus, MongoDB)
-  agent/ : le graphe LangGraph (nœuds, routing, state)
-  core/ : config, logging, exceptions
-  models/ : schémas Pydantic
+backend/
+  app/
+    api/ : routers FastAPI, juste la validation et l'appel au service
+    services/ : logique métier (Lichess, Stockfish, RAG, YouTube, historique)
+    clients/ : un appel externe par client (Lichess, YouTube, Stockfish, Milvus, MongoDB)
+    agent/ : le graphe LangGraph (nœuds, routing, state)
+    core/ : config, logging, exceptions, utilitaires FEN, constantes RAG
+    models/ : schémas Pydantic
+  scripts/ : ingestion Wikichess dans Milvus
+  data/wikichess/ : articles Wikichess source (une ouverture par fichier)
+  tests/ : tests unitaires (pytest)
+
+frontend/
+  src/app/
+    chessboard/ : échiquier interactif (cm-chessboard + chess.js)
+    move-list/ : liste des coups joués
+    recommendations/ : coups théoriques, évaluation, contexte, vidéos
+    history-panel/ : historique des ouvertures suivies
+    agent.ts, history.ts : appels à l'API backend
 ```
 
 ## Démarrage rapide

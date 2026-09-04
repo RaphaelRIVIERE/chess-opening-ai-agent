@@ -1,6 +1,6 @@
 # Étude de faisabilité du système d'analyse vidéo
 
-Plan envisagé pour cette étude :
+Sommaire :
 
 1. [Contexte et objectif](#contexte-et-objectif)
 2. [Fonctionnement du système envisagé](#fonctionnement-du-système-envisagé)
