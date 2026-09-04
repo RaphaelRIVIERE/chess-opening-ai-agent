@@ -22,6 +22,7 @@ export class App {
   private history = inject(History);
 
   @ViewChild(Chessboard) private chessboardRef?: Chessboard;
+  @ViewChild(HistoryPanel) private historyPanelRef?: HistoryPanel;
 
   protected readonly title = signal('frontend');
   protected readonly fen = signal('');
@@ -79,6 +80,7 @@ export class App {
         this.moveList.set([]);
         this.trackedOpeningId.set(null);
         this.historyError.set(null);
+        this.historyPanelRef?.clearSelection();
         break;
       case 'undo':
         // Une fois l'ouverture suivie, les coups sont déjà enregistrés en base :
@@ -119,10 +121,15 @@ export class App {
       return;
     }
 
+    // Le nom vient de l'analyse de la position actuelle (celle affichée à côté
+    // du bouton) : createTrackedOpening(STARTING_FEN) seul retomberait sur "Ouverture
+    // sans nom", la position de départ n'étant elle même rattachée à aucune ouverture.
+    const openingName = this.analysis()?.opening_name ?? undefined;
+
     // On repart toujours de la vraie position de départ, puis on rejoue tous
     // les coups déjà joués pour que l'historique contienne la partie complète.
     this.history
-      .createTrackedOpening(STARTING_FEN)
+      .createTrackedOpening(STARTING_FEN, openingName)
       .pipe(
         concatMap((tracked) =>
           steps.reduce(
@@ -139,6 +146,7 @@ export class App {
       .subscribe({
         next: (tracked) => {
           this.trackedOpeningId.set(tracked.id);
+          this.historyPanelRef?.refresh();
         },
         error: () => {
           this.historyError.set('Impossible de démarrer le suivi de cette ouverture.');

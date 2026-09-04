@@ -1,11 +1,14 @@
-@if (!analysis && !loading) {
-  <p class="empty">Joue un coup pour voir les recommandations.</p>
-}
-
-@if (analysis) {
+@if (loading) {
+  <p class="status status-loading">Analyse en cours...</p>
+} @else if (analysis) {
   <section>
     @if (analysis.opening_name) {
-      <h2 class="opening-name">{{ analysis.opening_name }}</h2>
+      <div class="opening-header">
+        <h2 class="opening-name">{{ analysis.opening_name }}</h2>
+        <button type="button" (click)="trackOpening.emit()" [disabled]="!!trackedOpeningId">
+          {{ trackedOpeningId ? 'Ouverture suivie' : 'Suivre cette ouverture' }}
+        </button>
+      </div>
     }
 
     @if (analysis.moves; as moves) {
@@ -56,4 +59,6 @@
       </ul>
     }
   </section>
+} @else {
+  <p class="empty">Joue un coup pour voir les recommandations.</p>
 }

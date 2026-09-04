@@ -38,6 +38,10 @@ export class HistoryPanel implements OnInit {
     });
   }
 
+  clearSelection(): void {
+    this.selectedId.set(null);
+  }
+
   selectOpening(id: string): void {
     this.error.set(null);
     this.selectedId.set(id);

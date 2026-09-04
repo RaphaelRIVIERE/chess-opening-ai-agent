@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { AnalyzeResponse } from '../agent';
 
 @Component({
@@ -10,6 +10,8 @@ import { AnalyzeResponse } from '../agent';
 export class Recommendations {
   @Input() analysis: AnalyzeResponse | null = null;
   @Input() loading = false;
+  @Input() trackedOpeningId: string | null = null;
+  @Output() trackOpening = new EventEmitter<void>();
 
   get evaluationLabel(): string | null {
     const evaluation = this.analysis?.evaluation;

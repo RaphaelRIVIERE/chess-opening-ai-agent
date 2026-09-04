@@ -4,8 +4,22 @@
   margin: 0;
 }
 
-.opening-name {
+.status-loading {
+  color: #57605a;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.opening-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin: 0 0 1rem;
+}
+
+.opening-name {
+  margin: 0;
   font-size: 1.25rem;
   color: #2f6f4f;
 }

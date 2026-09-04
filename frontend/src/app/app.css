@@ -47,10 +47,6 @@
   font-size: 0.9rem;
 }
 
-.status-loading {
-  color: #57605a;
-}
-
 .status-error {
   color: #b3261e;
 }
