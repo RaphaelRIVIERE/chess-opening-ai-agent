@@ -8,9 +8,15 @@ openapi_tags = [
     {"name": "Santé", "description": "Vérifie que le backend répond."},
     {"name": "Coups", "description": "Coups théoriques d'ouverture, récupérés depuis Lichess."},
     {"name": "Évaluation", "description": "Évaluation Stockfish d'une position hors théorie."},
-    {"name": "Recherche vectorielle", "description": "Recherche de contexte dans la base Wikichess."},
+    {
+        "name": "Recherche vectorielle",
+        "description": "Recherche de contexte dans la base Wikichess.",
+    },
     {"name": "Vidéos", "description": "Vidéos YouTube pertinentes pour une ouverture."},
-    {"name": "Analyse", "description": "Point d'entrée principal de l'agent, qui combine les autres outils."},
+    {
+        "name": "Analyse",
+        "description": "Point d'entrée principal de l'agent, qui combine les autres outils.",
+    },
     {"name": "Historique", "description": "Suivi des ouvertures travaillées par l'utilisateur."},
 ]
 

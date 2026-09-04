@@ -5,9 +5,11 @@ class Opening(BaseModel):
     eco: str
     name: str
 
+
 class Player(BaseModel):
     name: str
     rating: int
+
 
 class Game(BaseModel):
     id: str
@@ -16,6 +18,7 @@ class Game(BaseModel):
     black: Player
     year: int
     month: str | None = None
+
 
 class Move(BaseModel):
     uci: str
@@ -26,6 +29,7 @@ class Move(BaseModel):
     black: int
     game: Game | None = None
     opening: Opening | None = None
+
 
 class MovesResponse(BaseModel):
     white: int

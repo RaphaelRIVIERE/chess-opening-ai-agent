@@ -19,8 +19,6 @@ async def fetch_next_moves(fen: str) -> dict:
     params = {"fen": fen}
 
     async with httpx.AsyncClient(timeout=settings.lichess_timeout) as client:
-        response = await client.get(
-            EXPLORER_MASTER_URL, params=params, headers=_lichess_headers()
-        )
+        response = await client.get(EXPLORER_MASTER_URL, params=params, headers=_lichess_headers())
         response.raise_for_status()
         return response.json()

@@ -20,7 +20,8 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "wikichess"
 def _parse_article(path: Path) -> tuple[str, list[str]]:
     """Lit un fichier Wikichess et sépare le nom de l'ouverture des paragraphes.
 
-    Format attendu : une ligne "Source : <url>", puis le titre de l'ouverture, puis les paragraphes, chaque bloc étant séparé par une ligne vide.
+    Format attendu : une ligne "Source : <url>", puis le titre de l'ouverture,
+    puis les paragraphes, chaque bloc étant séparé par une ligne vide.
     """
     blocks = [b.strip() for b in path.read_text(encoding="utf-8").split("\n\n") if b.strip()]
     opening_name = blocks[1] if len(blocks) > 1 else path.stem
