@@ -137,7 +137,7 @@ def test_fetch_context_indisponible_ne_leve_pas(monkeypatch):
     """Un Milvus en échec ne doit pas faire planter le nœud, juste noter l'échec."""
 
     def recherche_qui_echoue(query: str, limit: int = 5):
-        raise RuntimeError("Milvus injoignable")
+        raise UpstreamError("Milvus injoignable")
 
     monkeypatch.setattr(nodes, "search_opening_context", recherche_qui_echoue)
 

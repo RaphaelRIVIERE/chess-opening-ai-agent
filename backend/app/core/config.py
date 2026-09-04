@@ -25,6 +25,7 @@ class Settings(BaseSettings):
 
     milvus_host: str
     milvus_port: int
+    milvus_timeout: float = 5.0
 
     mongodb_uri: str
     mongodb_db: str

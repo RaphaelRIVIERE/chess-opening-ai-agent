@@ -35,9 +35,7 @@ def fetch_context(state: AgentState) -> dict:
         return {"context": None}
     try:
         context = search_opening_context(opening_name)
-    except Exception as exc:
-        # Milvus n'expose pas d'exception métier dédiée (contrairement à Lichess/YouTube) :
-        # on capture large ici pour ne pas faire échouer toute l'analyse pour un enrichissement.
+    except UpstreamError as exc:
         return {
             "context": None,
             "warnings": [f"Recherche Wikichess indisponible : {exc}"],

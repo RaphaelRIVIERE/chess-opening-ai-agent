@@ -26,5 +26,6 @@ def search_chunks(query: str, limit: int = 5) -> list[dict]:
         data=[embedding],
         limit=limit,
         output_fields=["text", "opening_name"],
+        timeout=settings.milvus_timeout,
     )[0]
     return [hit["entity"] for hit in hits]

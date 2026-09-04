@@ -1,5 +1,9 @@
 """Tests de rag_service : recherche vectorielle avec Milvus mocké."""
 
+import pytest
+from pymilvus import MilvusException
+
+from app.core.errors import UpstreamError
 from app.models.rag import VectorSearchResponse
 from app.services import rag_service
 
@@ -37,3 +41,15 @@ def test_aucun_resultat_renvoie_une_liste_vide(monkeypatch):
     resultat = rag_service.search_opening_context("ouverture inconnue")
 
     assert resultat.results == []
+
+
+def test_milvus_indisponible_leve_upstream_error(monkeypatch):
+    """Un Milvus en timeout ou en échec doit remonter une UpstreamError, pas l'erreur brute."""
+
+    def search_qui_echoue(query: str, limit: int = 5) -> list[dict]:
+        raise MilvusException(message="Milvus injoignable")
+
+    monkeypatch.setattr(rag_service, "search_chunks", search_qui_echoue)
+
+    with pytest.raises(UpstreamError):
+        rag_service.search_opening_context("italienne")
